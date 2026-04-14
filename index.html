@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parker Roberts — Aerospace Engineering Portfolio</title>
+<meta name="description" content="Aerospace engineering portfolio — CFD/FEA simulation, Python automation, SolidWorks CAD. San José State University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+// Apply theme before paint to prevent flash
+(function(){
+  var s = localStorage.getItem('theme');
+  var t = s || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+:root {
+  --ink: #1a1a1a;
+  --ink-light: #555;
+  --ink-faint: #888;
+  --surface: #ffffff;
+  --surface-warm: #fafaf8;
+  --surface-card: #ffffff;
+  --border: #e8e6e1;
+  --border-light: #f0eeea;
+  --accent: #2563eb;
+  --accent-soft: #e8effd;
+  --nav-bg: rgba(255,255,255,0.92);
+  --img-border: var(--border);
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Source Sans 3', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --max-w: 960px;
+  --gap: 2rem;
+}
+
+[data-theme="dark"] {
+  --ink: #e4e4e4;
+  --ink-light: #a8a8a8;
+  --ink-faint: #777;
+  --surface: #111111;
+  --surface-warm: #161616;
+  --surface-card: #1a1a1a;
+  --border: #2a2a2a;
+  --border-light: #222;
+  --accent: #5b93f5;
+  --accent-soft: #1a2744;
+  --nav-bg: rgba(17,17,17,0.92);
+  --img-border: #2a2a2a;
+}
+[data-theme="dark"] .project-images { background: #1e1e1e; }
+[data-theme="dark"] .project-images img { border-color: #222; }
+[data-theme="dark"] .project-gallery img { border-color: #2a2a2a; }
+[data-theme="dark"] .resume-embed { background: #1e1e1e; }
+[data-theme="dark"] .resume-download:hover { background: var(--accent); color: #111; }
+[data-theme="dark"] nav.scrolled { box-shadow: 0 1px 8px rgba(0,0,0,0.3); }
+[data-theme="dark"] .tag { background: #222; border-color: #333; }
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--surface);
+  line-height: 1.7;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s, color 0.3s;
+}
+
+::selection { background: var(--accent-soft); color: var(--accent); }
+
+/* ─── THEME TOGGLE ─── */
+.theme-toggle {
+  background: none; border: 1px solid var(--border); border-radius: 6px;
+  padding: 0.35rem 0.5rem; cursor: pointer; display: flex; align-items: center;
+  color: var(--ink-light); transition: color 0.2s, border-color 0.2s;
+  margin-left: 0.8rem;
+}
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.theme-toggle svg { width: 16px; height: 16px; }
+.theme-toggle .icon-moon { display: block; }
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 1px 8px rgba(0,0,0,0.06); }
+nav .nav-inner {
+  max-width: var(--max-w); margin: 0 auto;
+  padding: 0.8rem 1.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+nav .nav-name {
+  font-family: var(--serif); font-size: 1.1rem; color: var(--ink);
+  text-decoration: none; letter-spacing: -0.01em;
+}
+nav .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+nav .nav-links a {
+  font-size: 0.85rem; font-weight: 500; color: var(--ink-light);
+  text-decoration: none; letter-spacing: 0.03em; text-transform: uppercase;
+  transition: color 0.2s;
+}
+nav .nav-links a:hover { color: var(--accent); }
+
+/* ─── SECTIONS ─── */
+section { padding: 5rem 1.5rem; }
+.container { max-width: var(--max-w); margin: 0 auto; }
+
+/* ─── HERO ─── */
+.hero {
+  padding-top: 10rem; padding-bottom: 6rem;
+  border-bottom: 1px solid var(--border);
+}
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 3.2rem);
+  line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 1.2rem;
+}
+.hero .subtitle {
+  font-size: 1.15rem; color: var(--ink-light); line-height: 1.6;
+  max-width: 600px; margin-bottom: 2rem;
+}
+.hero .meta {
+  display: flex; gap: 1.5rem; flex-wrap: wrap;
+  font-size: 0.85rem; color: var(--ink-faint); font-weight: 500;
+}
+.hero .meta a {
+  color: var(--accent); text-decoration: none;
+  border-bottom: 1px solid transparent; transition: border-color 0.2s;
+}
+.hero .meta a:hover { border-bottom-color: var(--accent); }
+.hero .meta span::before { content: '·'; margin-right: 0.4rem; color: var(--border); }
+.hero .meta span:first-child::before { content: ''; margin: 0; }
+
+/* ─── SECTION HEADERS ─── */
+.section-label {
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--ink-faint); margin-bottom: 0.6rem;
+}
+.section-title {
+  font-family: var(--serif); font-size: 1.8rem; letter-spacing: -0.01em;
+  margin-bottom: 2.5rem;
+}
+
+/* ─── PROJECT CARDS ─── */
+.project {
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface-card); overflow: hidden;
+  margin-bottom: 2.5rem;
+  transition: box-shadow 0.3s, transform 0.3s, background 0.3s, border-color 0.3s;
+}
+.project:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transform: translateY(-2px);
+}
+.project-images {
+  display: grid; gap: 0;
+  background: var(--surface-warm);
+  border-bottom: 1px solid var(--border);
+}
+.project-images.single { grid-template-columns: 1fr; }
+.project-images.duo { grid-template-columns: 1fr 1fr; }
+.project-images.trio { grid-template-columns: 1fr 1fr 1fr; }
+.project-images img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  border-right: 1px solid var(--border-light);
+}
+.project-images img:last-child { border-right: none; }
+.project-body { padding: 2rem; }
+.project-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem;
+}
+.project-title {
+  font-family: var(--serif); font-size: 1.35rem; letter-spacing: -0.01em;
+}
+.project-date {
+  font-size: 0.8rem; color: var(--ink-faint); font-weight: 500;
+  white-space: nowrap; padding-top: 0.3rem;
+}
+.project-role {
+  font-size: 0.85rem; color: var(--accent); font-weight: 500;
+  margin-bottom: 1rem;
+}
+.project-desc {
+  font-size: 0.95rem; color: var(--ink-light); line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+.project-tags {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem;
+}
+.tag {
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
+  padding: 0.25rem 0.6rem; border-radius: 4px;
+  background: var(--surface-warm); border: 1px solid var(--border);
+  color: var(--ink-light);
+}
+.project-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.85rem; font-weight: 600; color: var(--accent);
+  text-decoration: none; transition: gap 0.2s;
+}
+.project-link:hover { gap: 0.6rem; }
+.project-link svg { width: 14px; height: 14px; }
+
+/* ─── DETAIL IMAGES (expandable gallery within project) ─── */
+.project-gallery {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  margin-top: 1.2rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--border-light);
+}
+.project-gallery.single-col { grid-template-columns: 1fr; }
+.project-gallery figure { margin: 0; }
+.project-gallery img {
+  width: 100%; border-radius: 4px; border: 1px solid var(--border);
+}
+.project-gallery figcaption {
+  font-size: 0.78rem; color: var(--ink-faint); margin-top: 0.4rem;
+  font-style: italic;
+}
+
+/* ─── SKILLS ─── */
+.skills-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.skill-group {
+  padding: 1.5rem; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface-card);
+}
+.skill-group h3 {
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--ink-faint); margin-bottom: 0.8rem;
+}
+.skill-group p {
+  font-size: 0.92rem; color: var(--ink-light); line-height: 1.8;
+}
+
+/* ─── EXPERIENCE ─── */
+.exp-item {
+  padding: 1.8rem 0; border-bottom: 1px solid var(--border-light);
+}
+.exp-item:last-child { border-bottom: none; }
+.exp-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;
+}
+.exp-title { font-weight: 600; font-size: 1rem; }
+.exp-period { font-size: 0.85rem; color: var(--ink-faint); }
+.exp-org { font-size: 0.9rem; color: var(--accent); margin-bottom: 0.6rem; }
+.exp-desc { font-size: 0.92rem; color: var(--ink-light); line-height: 1.7; }
+
+/* ─── RESUME EMBED ─── */
+.resume-embed {
+  border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  margin-bottom: 1.5rem; background: var(--surface-warm);
+}
+.resume-embed iframe {
+  width: 100%; height: 800px; border: none; display: block;
+}
+.resume-download {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.9rem; font-weight: 600; color: var(--accent);
+  text-decoration: none; padding: 0.6rem 1.2rem;
+  border: 1px solid var(--accent); border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+.resume-download:hover {
+  background: var(--accent); color: white;
+}
+
+/* ─── CONTACT ─── */
+.contact-section { background: var(--surface-warm); border-top: 1px solid var(--border); }
+.contact-links {
+  display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1rem;
+}
+.contact-links a {
+  font-size: 0.95rem; color: var(--accent); text-decoration: none;
+  font-weight: 500; border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.contact-links a:hover { border-bottom-color: var(--accent); }
+
+/* ─── FOOTER ─── */
+footer {
+  text-align: center; padding: 2rem 1.5rem;
+  font-size: 0.8rem; color: var(--ink-faint);
+  border-top: 1px solid var(--border-light);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 640px) {
+  .project-images.duo, .project-images.trio { grid-template-columns: 1fr; }
+  .project-gallery { grid-template-columns: 1fr; }
+  nav .nav-links { gap: 1rem; }
+  nav .nav-links a { font-size: 0.78rem; }
+  .hero { padding-top: 7rem; padding-bottom: 4rem; }
+  .hero .meta { flex-direction: column; gap: 0.4rem; }
+  .resume-embed iframe { height: 500px; }
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate {
+  opacity: 0; animation: fadeUp 0.6s ease forwards;
+}
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-name">Parker Roberts</a>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h1 class="animate">Parker Roberts</h1>
+    <p class="subtitle animate delay-1">Aerospace engineering student building things that fly and writing code that makes engineering less tedious. CFD/FEA simulation, Python automation, SolidWorks CAD.</p>
+    <div class="meta animate delay-2">
+      <span>B.S. Aerospace Engineering, SJSU '28</span>
+      <span>JET Project Research Co-Lead</span>
+      <span>TechEdSat · NASA Ames</span>
+      <span><a href="https://github.com/pjsroberts" target="_blank">github.com/pjsroberts</a></span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">Projects</h2>
+
+    <!-- PROJECT 1: Turbine CFD -->
+    <div class="project">
+      <div class="project-images duo">
+        <img src="images/turbine_CFD_simulation_screenshot.png" alt="Turbine velocity streamlines from Ansys CFX simulation" loading="lazy">
+        <img src="images/Turbine_Performance_Map.png" alt="Turbine performance map — pressure ratio vs mass flow" loading="lazy">
+      </div>
+      <div class="project-body">
+        <div class="project-header">
+          <h3 class="project-title">CFD Simulation & Performance Map</h3>
+          <span class="project-date">Aug 2024 – Present</span>
+        </div>
+        <p class="project-role">JET Project · Research Co-Lead</p>
+        <p class="project-desc">Ran a full turbomachinery CFD workflow to generate a performance map (pressure ratio vs mass flow) for the JET system's turbine, determining the system mass flow rate. Imported turbine CAD into Ansys DesignModeler, generated blade geometry with BladeModeler, set up and ran an Ansys CFX turbomachinery simulation at multiple speed lines (70%–100%), and extracted results in CFD-Post.</p>
+        <div class="project-tags">
+          <span class="tag">Ansys CFX</span>
+          <span class="tag">DesignModeler</span>
+          <span class="tag">BladeModeler</span>
+          <span class="tag">CFD-Post</span>
+          <span class="tag">Turbomachinery</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2: Stator FEA -->
+    <div class="project">
+      <div class="project-images single">
+        <img src="images/Compressor_Stator_FEA_Screenshot.png" alt="FEA total deformation contour plot of compressor stator" loading="lazy" style="max-height:420px; object-fit:contain; background:#f5f5f5;">
+      </div>
+      <div class="project-body">
+        <div class="project-header">
+          <h3 class="project-title">Compressor Stator Structural FEA</h3>
+          <span class="project-date">Jan 2026</span>
+        </div>
+        <p class="project-role">JET Project · Research Co-Lead</p>
+        <p class="project-desc">Structural analysis of a compressor stator design under extreme loading using Ansys Mechanical. Applied a 101,325 N force load case to evaluate structural response, yielding a maximum deformation of 1.197×10⁻⁵ m — confirming the design is structurally stiff under the applied loading conditions.</p>
+        <div class="project-tags">
+          <span class="tag">Ansys Mechanical</span>
+          <span class="tag">SpaceClaim</span>
+          <span class="tag">FEA</span>
+          <span class="tag">Static Structural</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3: CFD Training -->
+    <div class="project">
+      <div class="project-images single">
+        <img src="images/CFD_Training_Program_Screenshot.png" alt="Particle trace visualization from Ansys Fluent turbine simulation" loading="lazy" style="max-height:420px; object-fit:contain; background:#d4dff0;">
+      </div>
+      <div class="project-body">
+        <div class="project-header">
+          <h3 class="project-title">CFD Training Program</h3>
+          <span class="project-date">2025</span>
+        </div>
+        <p class="project-role">JET Project · Research Co-Lead</p>
+        <p class="project-desc">Developed and delivered CFD training for fellow research team members. Sourced a practice axial turbine geometry from GrabCAD, recorded an instructional video covering enclosure creation in Ansys SpaceClaim and simulation setup in Ansys Fluent. Used to onboard new team members with no prior simulation experience.</p>
+        <div class="project-tags">
+          <span class="tag">Ansys Fluent</span>
+          <span class="tag">SpaceClaim</span>
+          <span class="tag">Technical Training</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 4: TechEdSat -->
+    <div class="project">
+      <div class="project-images trio">
+        <img src="images/CubSat_Payload_Integration_Screenshot.png" alt="Full CubeSat assembly with solar panels" loading="lazy">
+        <img src="images/Front_View_Payload_Screenshot.png" alt="GoPro Hero Max payload — front view" loading="lazy">
+        <img src="images/Back_View_Payload_Screenshot.png" alt="GoPro Hero Max payload — back view" loading="lazy">
+      </div>
+      <div class="project-body">
+        <div class="project-header">
+          <h3 class="project-title">CubeSat Payload Integration</h3>
+          <span class="project-date">Aug – Dec 2024</span>
+        </div>
+        <p class="project-role">TechEdSat AE20 · NASA Ames</p>
+        <p class="project-desc">Modeled a GoPro Hero Max payload in SolidWorks from manufacturer-published dimensions (ABS plastic, multiple glass tints) and integrated it into a CubeSat assembly in Autodesk Inventor. The final CubeSat featured a functioning lid, properly fitted payload, and solar panels on opposing sides.</p>
+        <div class="project-tags">
+          <span class="tag">SolidWorks</span>
+          <span class="tag">Autodesk Inventor</span>
+          <span class="tag">CubeSat</span>
+          <span class="tag">NASA Ames</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 5: aero-postprocess -->
+    <div class="project">
+      <div class="project-images single">
+        <img src="images/cp_validation.png" alt="NACA 0012 Cp validation — CFD vs experimental data" loading="lazy">
+      </div>
+      <div class="project-body">
+        <div class="project-header">
+          <h3 class="project-title">Automated CFD Post-Processing Toolkit</h3>
+          <span class="project-date">Mar 2026</span>
+        </div>
+        <p class="project-role">Personal Project · Open Source</p>
+        <p class="project-desc">Python toolkit that replaces the manual workflow of exporting CFD results to Excel. Parses Tecplot-format outputs from CFL3D, Ansys CFX/Fluent, and generic CSV data into clean Pandas DataFrames. Generates publication-quality convergence histories, surface pressure distributions, and force monitor plots. Validated against NASA Turbulence Modeling Resource data (Gregory, Ladson) for the NACA 0012 airfoil.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">CFD</span>
+        </div>
+        <a href="https://github.com/pjsroberts/aero-postprocess" target="_blank" class="project-link">
+          View on GitHub <svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 3.22a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.75.75 0 01-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 010-1.06z"/></svg>
+        </a>
+        <div class="project-gallery">
+          <figure>
+            <img src="images/convergence.png" alt="Convergence history plot" loading="lazy">
+            <figcaption>Residual convergence — 4+ orders of magnitude over 350 iterations</figcaption>
+          </figure>
+          <figure>
+            <img src="images/force_monitors.png" alt="Force monitor history" loading="lazy">
+            <figcaption>Cl and Cd convergence to steady state (Cl = 0.411, Cd = 0.0121)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 6: parametric-airfoil -->
+    <div class="project">
+      <div class="project-images single">
+        <img src="images/comparison.png" alt="Four-panel aerodynamic comparison of NACA airfoils" loading="lazy">
+      </div>
+      <div class="project-body">
+        <div class="project-header">
+          <h3 class="project-title">Parametric Airfoil Analysis Pipeline</h3>
+          <span class="project-date">Mar 2026</span>
+        </div>
+        <p class="project-role">Personal Project · Open Source</p>
+        <p class="project-desc">CLI tool automating airfoil aerodynamic analysis. Supports single-airfoil AoA sweeps, multi-airfoil comparisons, and Reynolds number sensitivity studies using AeroSandbox/NeuralFoil. Generates four-panel polar plots (lift, drag, L/D, drag polar) and exports CSV data — replacing hours of manual case setup for trade studies.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">AeroSandbox</span>
+          <span class="tag">NeuralFoil</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Aerodynamics</span>
+        </div>
+        <a href="https://github.com/pjsroberts/parametric-airfoil" target="_blank" class="project-link">
+          View on GitHub <svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 3.22a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.75.75 0 01-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 010-1.06z"/></svg>
+        </a>
+        <div class="project-gallery">
+          <figure>
+            <img src="images/polar.png" alt="Single airfoil polar plot" loading="lazy">
+            <figcaption>NACA 2412 at Re = 5×10⁵ — max L/D of 88.0 at α = 5°</figcaption>
+          </figure>
+          <figure>
+            <img src="images/reynolds_sweep.png" alt="Reynolds number sweep" loading="lazy">
+            <figcaption>NACA 2412 across Re = 10⁵ to 5×10⁶</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 7: eng-toolkit -->
+    <div class="project">
+      <div class="project-images single">
+        <img src="images/pressure_units.png" alt="1 standard atmosphere in various pressure units" loading="lazy">
+      </div>
+      <div class="project-body">
+        <div class="project-header">
+          <h3 class="project-title">Engineering Unit Conversion Toolkit</h3>
+          <span class="project-date">Mar 2026</span>
+        </div>
+        <p class="project-role">Personal Project · Open Source</p>
+        <p class="project-desc">Python CLI tool and importable module supporting 60+ engineering unit conversions across pressure, temperature, length, velocity, force, and mass. Includes domain-specific units commonly missing from general converters — knots, slugs, psf, Rankine, inHg. Base-unit architecture with separate affine handling for temperature scales.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">CLI</span>
+        </div>
+        <a href="https://github.com/pjsroberts/eng-toolkit" target="_blank" class="project-link">
+          View on GitHub <svg viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 3.22a.75.75 0 011.06 0l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.75.75 0 01-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 010-1.06z"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--surface-warm); border-top:1px solid var(--border);">
+  <div class="container">
+    <p class="section-label">Technical</p>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Simulation & Analysis</h3>
+        <p>Ansys CFX (turbomachinery CFD) · Ansys Fluent · Ansys Mechanical (FEA) · DesignModeler · BladeModeler · SpaceClaim · CFD-Post</p>
+      </div>
+      <div class="skill-group">
+        <h3>CAD</h3>
+        <p>SolidWorks · Autodesk Inventor · Fusion 360</p>
+      </div>
+      <div class="skill-group">
+        <h3>Programming & Automation</h3>
+        <p>Python · NumPy · SciPy · Matplotlib · Pandas · AeroSandbox · Git · Bash · LaTeX</p>
+      </div>
+      <div class="skill-group">
+        <h3>Platforms & Tools</h3>
+        <p>Arch Linux · Hyprland · Neovim · GitHub · Jupyter</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label">Background</p>
+    <h2 class="section-title">Resume</h2>
+    <div class="resume-embed">
+      <iframe src="images/resume.pdf" title="Parker Roberts Resume"></iframe>
+    </div>
+    <a href="images/resume.pdf" download="Parker_Roberts_Resume.pdf" class="resume-download">
+      Download Resume (PDF) <svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path d="M2.75 14A1.75 1.75 0 011 12.25v-2.5a.75.75 0 011.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 00.25-.25v-2.5a.75.75 0 011.5 0v2.5A1.75 1.75 0 0113.25 14H2.75zM7.25 1.75a.75.75 0 011.5 0v7.94l2.72-2.72a.75.75 0 111.06 1.06l-4 4a.75.75 0 01-1.06 0l-4-4a.75.75 0 111.06-1.06l2.72 2.72V1.75z"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title" style="margin-bottom:0.5rem;">Let's work together</h2>
+    <p style="color:var(--ink-light); margin-bottom:1.5rem; max-width:500px;">Open to freelance projects in Python engineering automation, CFD/FEA analysis, and SolidWorks CAD. Also seeking internships for Summer 2026 and beyond.</p>
+    <div class="contact-links">
+      <a href="mailto:parkerjsroberts@gmail.com">parkerjsroberts@gmail.com</a>
+      <a href="https://github.com/pjsroberts" target="_blank">GitHub</a>
+      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Parker Roberts · 2026</p>
+</footer>
+
+<script>
+// ─── Theme ───
+(function() {
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+
+  // Check saved preference, then system preference
+  function getPreferred() {
+    const saved = localStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function apply(theme) {
+    html.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }
+
+  // Apply on load (before paint)
+  apply(getPreferred());
+
+  // Toggle on click
+  toggle.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    apply(current === 'dark' ? 'light' : 'dark');
+  });
+
+  // Listen for system changes (if user hasn't manually toggled)
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (!localStorage.getItem('theme')) {
+      apply(e.matches ? 'dark' : 'light');
+    }
+  });
+})();
+
+// ─── Nav scroll shadow ───
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ─── Smooth scroll ───
+document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+</body>
+</html>
